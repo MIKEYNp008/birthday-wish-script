@@ -1,0 +1,64 @@
+import time
+
+def sing_happy_birthday(name):
+    """Prints a simple Happy Birthday song with the name inserted."""
+    song_lines = [
+        f"Happy Birthday to you,",
+        f"Happy Birthday to you,",
+        f"Happy Birthday dear {name},",
+        f"Happy Birthday to you!"
+    ]
+    for line in song_lines:
+        print(line)
+        time.sleep(1)  # Pause for 1 second between lines to simulate singing
+
+def ask_yes_no(question):
+    """Asks a yes/no question and returns True for yes, False for no."""
+    while True:
+        response = input(question + " (yes/no): ").strip().lower()
+        if response in ['yes', 'y']:
+            return True
+        elif response in ['no', 'n']:
+            return False
+        else:
+            print("Please answer yes or no.")
+
+def main():
+    print("🎉 Welcome to the Customizable Happy Birthday Wish! 🎉")
+    
+    # Customize the name (default to "mikey" if none provided)
+    name = input("Enter the birthday person's name: ").strip()
+    if not name:
+        name = "mikey"  # Default name updated to "mikey"
+    
+    print(f"\nWishing {name} a very Happy Birthday! 🎂")
+    
+    # Option 1: Ask if they want to sing the song
+    if ask_yes_no("Do you want to sing the Happy Birthday song?"):
+        print("\n🎶 Singing now... 🎶")
+        sing_happy_birthday(name)
+    else:
+        print("Okay, skipping the song.")
+    
+    # Option 2: Ask if they want a gift suggestion
+    if ask_yes_no("Do you want a gift suggestion?"):
+        gifts = [
+            "A personalized mug with their favorite quote.",
+            "A book by their favorite author.",
+            "Tickets to a concert or event.",
+            "A cozy blanket for movie nights."
+        ]
+        import random
+        suggestion = random.choice(gifts)
+        print(f"Gift idea: {suggestion}")
+    else:
+        print("No gift suggestion needed.")
+    
+    # Option 3: Ask to play again
+    if ask_yes_no("Do you want to wish someone else a happy birthday?"):
+        main()  # Recursive call to restart
+    else:
+        print(f"\nGoodbye! Hope {name} has an amazing day! 🎈")
+
+if __name__ == "__main__":
+    main()
